@@ -8,6 +8,28 @@ The result is a **meta-level AI system** capable of enhancing its summarization 
 
 ---
 
+## 📂 Project Architecture
+
+```
+auto_prompt_tuner/
+├── extraction/      # Jina AI integration for content fetching
+├── summarization/   # LLM summarization logic
+├── evaluation/      # LLM-as-a-Judge logic
+├── optimization/    # Prompt optimization logic
+├── storage/         # Database models and persistence
+└── pipeline/        # Orchestration logic
+```
+
+### Modules
+- **`extraction`**: Handles fetching articles from URLs and parsing them into clean text using Jina AI.
+- **`summarization`**: Manages LLM interactions to generate summaries based on the current prompt version.
+- **`evaluation`**: Implements the "Judge" that scores summaries against defined criteria (coverage, accuracy, etc.).
+- **`optimization`**: Contains the logic to analyze evaluation scores and generate improved prompts.
+- **`storage`**: Defines data models (Articles, Summaries, Evaluations) and handles database operations.
+- **`pipeline`**: Orchestrates the entire flow from extraction to optimization.
+
+---
+
 ## 🧠 Core Idea
 Instead of using a static summarization prompt, the system performs:
 
@@ -45,14 +67,14 @@ This ensures high-quality input for summarization.
 
 ---
 
-### ### Step 3. First-Generation Summarization
+### Step 3. First-Generation Summarization
 Generate an initial summary using a baseline prompt:
 
 > **prompt_v1 + article_content → summary_v1**
 
 ---
 
-### ### Step 4. LLM-Based Evaluation (LLM-as-a-Judge)
+### Step 4. LLM-Based Evaluation (LLM-as-a-Judge)
 Each summary is evaluated by an LLM based on:
 
 - Coverage  
@@ -71,7 +93,7 @@ This reflects the **quality of the prompt** used for summarization.
 
 ---
 
-### ### Step 5. Prompt Improvement (Self-Optimization Loop)
+### Step 5. Prompt Improvement (Self-Optimization Loop)
 Based on:
 
 - The generated summary  
@@ -84,7 +106,7 @@ An LLM generates an **improved summarization prompt** (prompt_v2, v3, …).
 
 ---
 
-### ### Step 6. Large-Scale Evaluation (e.g., 1000 Cases)
+### Step 6. Large-Scale Evaluation (e.g., 1000 Cases)
 Run the improved prompt across a large dataset:
 
 - 1000+ Hacker News articles  
@@ -97,7 +119,7 @@ Ensures improvement is **statistically significant**.
 
 ---
 
-### ### Step 7. Preventing Overfitting
+### Step 7. Preventing Overfitting
 To ensure robustness:
 
 - Evaluate prompts on **different content types**  
@@ -108,7 +130,7 @@ To ensure robustness:
 
 ---
 
-### ### Step 8. Human Verification
+### Step 8. Human Verification
 Randomly sample ~10 cases per iteration:
 
 - Humans check summary quality  
